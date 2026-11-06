@@ -1,0 +1,110 @@
+# CI — Lint, Typecheck, Build
+#
+# Runs on every push to `main` and on every pull request that targets `main`.
+# Pipeline: install -> lint -> typecheck -> prisma generate -> build -> summary.
+#
+# Notes:
+# - The local `build` script in package.json also copies static assets into the
+#   standalone output (cp -r .next/static .next/standalone/.next/ && cp -r public
+#   .next/standalone/). That copy is only needed when self-hosting the standalone
+#   server locally. On Vercel the standard `next build` is used automatically —
+#   no action is needed there.
+# - The repository may not have a package-lock.json yet (local development uses
+#   bun, which produces bun.lock). The install steps below are resilient: they
+#   use `npm ci` when a lockfile exists and fall back to `npm install` otherwise.
+#   Recommended: commit a package-lock.json (run `npm install` once locally) so
+#   installs are reproducible and dependency caching turns on automatically.
+#   See docs/deployment-ci.md for details.
+
+name: CI — Lint, Typecheck, Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, typecheck & build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      # With a committed package-lock.json this enables npm dependency caching.
+      # Without a lockfile, `cache: npm` fails, so caching is skipped until the
+      # lockfile is committed (see docs/deployment-ci.md).
+      - name: Setup Node 22 (npm cache enabled)
+        if: hashFiles('**/package-lock.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Node 22 (no lockfile yet — cache disabled)
+        if: hashFiles('**/package-lock.json') == ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies (npm ci)
+        id: install-ci
+        if: hashFiles('**/package-lock.json') != ''
+        run: npm ci
+
+      - name: Install dependencies (npm install, no lockfile)
+        id: install-fallback
+        if: hashFiles('**/package-lock.json') == ''
+        run: npm install
+
+      - name: Lint
+        id: lint
+        run: npm run lint
+
+      - name: Typecheck
+        id: typecheck
+        # If this fails on files under examples/, those are sandbox demo files
+        # that are not part of the site — delete them locally or add /examples/
+        # to .gitignore, then push again. (docs/deployment-ci.md, Troubleshooting)
+        run: npx tsc --noEmit
+
+      - name: Prisma generate
+        id: prisma
+        run: npx prisma generate
+
+      - name: Build
+        id: build
+        run: npm run build
+        env:
+          DATABASE_URL: "file:./ci.db"
+          ADMIN_PASSWORD: "ci-placeholder-password"
+          ADMIN_SESSION_SECRET: "ci-placeholder-secret"
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## CI — Job summary"
+            echo ""
+            echo "Commit: \`${{ github.sha }}\` · Ref: \`${{ github.ref }}\` · Result: **${{ job.status }}**"
+            echo ""
+            echo "| Step | Status |"
+            echo "| --- | --- |"
+            echo "| Checkout | ${{ steps.checkout.outcome }} |"
+            echo "| Install dependencies (npm ci) | ${{ steps.install-ci.outcome }} |"
+            echo "| Install dependencies (npm install fallback) | ${{ steps.install-fallback.outcome }} |"
+            echo "| Lint | ${{ steps.lint.outcome }} |"
+            echo "| Typecheck | ${{ steps.typecheck.outcome }} |"
+            echo "| Prisma generate | ${{ steps.prisma.outcome }} |"
+            echo "| Build | ${{ steps.build.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"

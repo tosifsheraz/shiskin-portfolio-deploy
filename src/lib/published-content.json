@@ -1,0 +1,427 @@
+{
+  "projects": [
+    {
+      "id": "cmw2gg6uw0007ponpf5hrkgga",
+      "title": "Kubernetes Cluster Deployment & Orchestration",
+      "category": "Cloud",
+      "overview": "Production-grade Kubernetes clusters with orchestrated, self-healing workloads for client applications.",
+      "problem": "Clients running containerised services manually faced inconsistent environments and downtime during releases.",
+      "role": "End-to-end setup and configuration of cluster infrastructure and workloads.",
+      "solution": "Designed cluster topology, containerised services, configured deployments and services, and validated resilience under scaling and failure conditions.",
+      "technologies": [
+        "Kubernetes",
+        "Docker",
+        "Cloud Networking"
+      ],
+      "results": "Delivered stable, production-ready clusters where workloads scale and recover automatically — a repeatable setup now reused across engagements.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    },
+    {
+      "id": "cmw2gg6uw0008ponpdu7j5u83",
+      "title": "End-to-End CI/CD Pipeline Automation",
+      "category": "DevOps",
+      "overview": "Automated pipelines taking client code from commit to production with build, test, and deploy stages.",
+      "problem": "Manual releases were slow, error-prone, and dependent on individual team members' availability.",
+      "role": "Pipeline architecture, implementation, and handover documentation.",
+      "solution": "Built staged pipelines (build → test → deploy), integrated version-control triggers, and added rollback paths so failed releases recover in minutes, not hours.",
+      "technologies": [
+        "CI/CD",
+        "Git",
+        "Automation Tools"
+      ],
+      "results": "Clients moved from hand-run deployments to push-button releases with consistent, reviewable delivery every time.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    },
+    {
+      "id": "cmw2gg6uw0009ponp9b4lqtve",
+      "title": "Multi-Cloud Infrastructure Management — AWS & Azure",
+      "category": "Cloud",
+      "overview": "Day-to-day management of client infrastructure across AWS and Azure with security and reliability focus.",
+      "problem": "Growing businesses needed their cloud environments managed professionally without hiring a full in-house platform team.",
+      "role": "Ongoing infrastructure management and optimisation as a retained freelancer.",
+      "solution": "Standardised resource configuration, applied security best practices, monitored workloads, and kept environments documented and recoverable.",
+      "technologies": [
+        "AWS",
+        "Azure",
+        "Cloud Security"
+      ],
+      "results": "Client environments became predictable and auditable — with infrastructure handled proactively instead of reactively.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    },
+    {
+      "id": "cmw2gg6uw000aponpq1w6b93d",
+      "title": "GitOps Workflow Implementation",
+      "category": "Automation",
+      "overview": "Git-driven deployment workflows where the repository is the single source of truth for production state.",
+      "problem": "Teams had configuration drift between environments and no clear audit trail of who changed what.",
+      "role": "GitOps adoption, workflow design, and team onboarding.",
+      "solution": "Aligned deployment flows with version control so every change is reviewed, traceable, and reversible — then trained client teams to operate it confidently.",
+      "technologies": [
+        "GitOps",
+        "Git",
+        "CI/CD"
+      ],
+      "results": "Deployment changes became transparent and auditable, eliminating drift and the blame game that came with it.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    },
+    {
+      "id": "cmw2gg6uw000bponpexlnhkqg",
+      "title": "Application Containerisation with Docker",
+      "category": "DevOps",
+      "overview": "Legacy and modern applications packaged into portable, consistent Docker containers.",
+      "problem": "Applications that worked on one machine failed on another, and environment setup ate days of engineering time.",
+      "role": "Containerisation strategy and Docker implementation.",
+      "solution": "Analysed application dependencies, wrote production-grade Docker configurations, and verified identical behaviour across development, staging, and production.",
+      "technologies": [
+        "Docker",
+        "Linux",
+        "Compose"
+      ],
+      "results": "Portable applications with one-command setup — environment bugs dropped dramatically for client teams.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    },
+    {
+      "id": "cmw2gg6uw000cponpoz88so56",
+      "title": "Business Websites & Digital Presence Delivery",
+      "category": "Web",
+      "overview": "Web solutions delivered for clients through Core Elite Experts' team-based model.",
+      "problem": "Small businesses needed professional, dependable web presences and a partner who could also advise on hosting and infrastructure.",
+      "role": "Company leadership: scoping, quality standards, and client communication.",
+      "solution": "Combined in-house web development with my infrastructure background — sites deployed on properly configured, secure hosting rather than an afterthought.",
+      "technologies": [
+        "Web Development",
+        "Hosting",
+        "Team Delivery"
+      ],
+      "results": "Clients received complete packages: the website itself plus the infrastructure underneath it, from one accountable team.",
+      "coverImage": null,
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": 0
+    }
+  ],
+  "services": [
+    {
+      "id": "cmw2gg6uq0000ponpstujj23e",
+      "title": "Cloud Infrastructure — AWS · Azure · GCP",
+      "description": "I design, deploy, and manage scalable, automated, and secure cloud systems on the three major platforms — infrastructure you can grow into, not out of.",
+      "icon": "Sparkles",
+      "features": [
+        "Cloud architecture & environment setup",
+        "Infrastructure management on AWS / Azure / GCP",
+        "Scaling, security hardening & cost awareness"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0001ponprowqrp6k",
+      "title": "Docker & Kubernetes",
+      "description": "I containerise applications with Docker and deploy orchestrated Kubernetes clusters with the scaling and self-healing behaviour modern products expect.",
+      "icon": "Sparkles",
+      "features": [
+        "Docker containerisation of applications",
+        "Kubernetes cluster setup & workload orchestration",
+        "Rolling updates & resilient deployments"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0002ponpwd5wmyzx",
+      "title": "CI/CD Pipelines & GitOps",
+      "description": "I build CI/CD pipelines and GitOps workflows so every commit travels safely from version control to production — repeatable, reviewable, and boring in the best way.",
+      "icon": "Sparkles",
+      "features": [
+        "End-to-end build, test & deploy pipelines",
+        "GitOps deployment workflows",
+        "Release automation & rollback safety"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0003ponplypoz7l4",
+      "title": "DevOps Troubleshooting & Rescue",
+      "description": "I diagnose and fix Git, container, pipeline, and cloud issues quickly, then leave behind documentation so the same problem doesn't return.",
+      "icon": "Sparkles",
+      "features": [
+        "Git & repository issue resolution",
+        "Pipeline & deployment debugging",
+        "Cloud resource & configuration fixes"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0004ponpl3tzeueg",
+      "title": "Web & Software Solutions",
+      "description": "Through Core Elite Experts, my company plans, builds, and delivers web and software solutions with a team-based delivery model and accountable project management.",
+      "icon": "Sparkles",
+      "features": [
+        "Business websites & web applications",
+        "Custom software development",
+        "Ongoing maintenance & support"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0005ponpkxeyjh66",
+      "title": "Technology Consulting",
+      "description": "I bring a business-first lens to technical decisions: what to build, what to buy, what to automate, and in what order — grounded in hands-on delivery experience.",
+      "icon": "Sparkles",
+      "features": [
+        "Technical decision support & architecture reviews",
+        "Automation & delivery-process assessment",
+        "Practical, prioritised roadmaps"
+      ]
+    },
+    {
+      "id": "cmw2gg6uq0006ponpm4yalfk5",
+      "title": "Digital Skills Training & Freelancing Mentorship",
+      "description": "I train and mentor individuals and groups on freelancing platforms, personal branding, and practical digital tools — the same playbook I used to build my own career.",
+      "icon": "Sparkles",
+      "features": [
+        "Fiverr & Upwork start-up mentoring",
+        "LinkedIn personal-branding coaching",
+        "AI tools & digital-skills workshops"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "cmw2gg6v0000dponp7rkp5jwi",
+      "title": "Founder & CEO",
+      "org": "Core Elite Experts Pvt Ltd",
+      "type": "Entrepreneurship",
+      "period": "Present",
+      "points": [
+        "Leading a private-limited technology company serving international clients",
+        "Directing strategy, service quality, and client relationships",
+        "Building a team delivering cloud, web, and digital solutions"
+      ]
+    },
+    {
+      "id": "cmw2gg6v0000eponp1l41dmce",
+      "title": "DevOps & Cloud Engineer",
+      "org": "Fiverr & Upwork — International Clients",
+      "type": "Freelance",
+      "period": "Ongoing",
+      "points": [
+        "Delivering AWS, Azure, Docker, Kubernetes, CI/CD, and GitOps engagements",
+        "Handling full environment setups and urgent production troubleshooting"
+      ]
+    },
+    {
+      "id": "cmw2gg6v0000fponpg759jist",
+      "title": "Digital Educator & Freelancing Mentor",
+      "org": "Community & Online Programs",
+      "type": "Education",
+      "period": "Ongoing",
+      "points": [
+        "Mentoring aspiring freelancers on Fiverr, Upwork, LinkedIn, and AI tools",
+        "Building a 5,256+ follower community around digital skills"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "cmw3lukik0000n6ljn6qict2d",
+      "title": "Bachelor of Business Administration & Information Technology (BBIT)",
+      "institution": "Virtual University of Pakistan",
+      "kind": "degree",
+      "period": "Aug 2023 – Present",
+      "detail": "Fueled by curiosity and a drive for success, I'm honing my skills in strategic management, finance, marketing, and operations — combining business administration with information technology to lead technology-driven businesses.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukim0001n6ljpry7ua0r",
+      "title": "Well-Architected Proficient",
+      "institution": "Amazon Web Services (AWS)",
+      "kind": "certification",
+      "period": "Issued 2026",
+      "detail": "Verified AWS certification focused on building cloud infrastructure that scales. I use the six-pillar Well-Architected framework to audit and optimize AWS environments: cost (eliminate waste & right-size resources), security (IAM, encryption & proactive threat protection), reliability (disaster recovery & uptime), performance efficiency (high-performance serverless & compute), operational excellence (CI/CD & automated infrastructure), and sustainability (energy-efficient cloud design).",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukin0002n6ljasewir3w",
+      "title": "Ultimate AWS Certified Cloud Practitioner (CLF-C02) – 2026",
+      "institution": "Udemy",
+      "kind": "training",
+      "period": "Completed",
+      "detail": "Completed the Ultimate AWS Certified Cloud Practitioner (CLF-C02) course, covering core AWS cloud concepts, global infrastructure, security, pricing, and essential AWS services — with practical understanding of how to design, deploy, and manage scalable cloud solutions, IAM security practices, cost management, monitoring, and cloud best practices for modern DevOps environments.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukio0003n6lj4u17tu2h",
+      "title": "Google Project Management: Specialization",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Feb 2024 · Expires Mar 2027",
+      "detail": "Expertise across project management methodologies, tools, and techniques — effectively managing project scope, schedule, budget, and resources in diverse project environments. Credential ID: WGSVMQVR7BKU.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukip0004n6ljl4o4yed1",
+      "title": "Foundations of Project Management",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Jun 2023",
+      "detail": "Credential ID: XBXRSANFT9PP.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukir0005n6ljrnx6jrqg",
+      "title": "Agile Project Management",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Jan 2024",
+      "detail": "Credential ID: 8SJ56XRVRGJA.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukis0006n6lj9jvqszoj",
+      "title": "Project Initiation: Starting a Successful Project",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Sep 2024",
+      "detail": "Credential ID: CUY967W8UJ7T.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukit0007n6ljg6jcd6uk",
+      "title": "Capstone: Applying Project Management in the Real World",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Feb 2024",
+      "detail": "Credential ID: M4RCGPQ3PWL7.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukiu0008n6ljhgpaibdj",
+      "title": "Foundations of Business Intelligence",
+      "institution": "Google",
+      "kind": "certification",
+      "period": "Issued Dec 2025",
+      "detail": "Credential ID: 2T2K4ML6UFTD.",
+      "credentialUrl": null
+    },
+    {
+      "id": "cmw3lukiw0009n6ljghhi32i7",
+      "title": "Google AI Essentials",
+      "institution": "Coursera",
+      "kind": "certification",
+      "period": "Issued Sep 2024 · Expires Sep 2027",
+      "detail": "Hands-on AI fundamentals — a solid foundation in artificial intelligence and its practical applications, enabling me to leverage cutting-edge technologies for problem-solving and innovation across projects.",
+      "credentialUrl": null
+    }
+  ],
+  "skills": [
+    {
+      "id": "cmw2gg6w6000hponp4ikuv6ag",
+      "title": "Cloud Platforms",
+      "skills": [
+        "AWS",
+        "Microsoft Azure",
+        "Google Cloud Platform"
+      ]
+    },
+    {
+      "id": "cmw2gg6w6000iponp6z21te1j",
+      "title": "DevOps & Automation",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "GitOps",
+        "Git",
+        "Terraform",
+        "Linux"
+      ]
+    },
+    {
+      "id": "cmw2gg6w6000jponppw13k7pv",
+      "title": "Business & Leadership",
+      "skills": [
+        "Entrepreneurship",
+        "Business Development",
+        "Client Relations",
+        "Team Leadership",
+        "Project Delivery"
+      ]
+    },
+    {
+      "id": "cmw2gg6w6000kponp111np22g",
+      "title": "Freelancing & Client Management",
+      "skills": [
+        "Fiverr",
+        "Upwork",
+        "Proposals & Bidding",
+        "Client Communication",
+        "Requirements Scoping"
+      ]
+    },
+    {
+      "id": "cmw2gg6w6000lponpyqco42w7",
+      "title": "Education & Mentoring",
+      "skills": [
+        "Freelancing Mentorship",
+        "LinkedIn Coaching",
+        "Digital Skills Training",
+        "AI Tools"
+      ]
+    },
+    {
+      "id": "cmw2gg6w6000mponpdb4s7kfv",
+      "title": "Languages",
+      "skills": [
+        "English",
+        "Urdu",
+        "Hindi"
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "id": "cmw2gg6wa000nponphximnkl3",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/tosif-sheraz/",
+      "handle": "in/tosif-sheraz",
+      "verified": 1
+    },
+    {
+      "id": "cmw2gg6wa000oponpjtzqewdd",
+      "label": "Fiverr",
+      "href": "https://www.fiverr.com/tosifsheraz",
+      "handle": "@tosifsheraz",
+      "verified": 1
+    },
+    {
+      "id": "cmw2gg6wa000pponpw9bu3m4f",
+      "label": "Upwork",
+      "href": "https://www.upwork.com/freelancers/~016a945501fd43dd53",
+      "handle": "~016a945501fd43dd53",
+      "verified": 1
+    },
+    {
+      "id": "cmw3lukj3000an6ljyscmrpin",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/tosifsherazi",
+      "handle": "@tosifsherazi",
+      "verified": 1
+    },
+    {
+      "id": "cmw2gg6wa000qponpf675eoi6",
+      "label": "Core Elite Experts",
+      "href": "https://coreeliteexperts.com/",
+      "handle": "coreeliteexperts.com",
+      "verified": 1
+    }
+  ]
+}

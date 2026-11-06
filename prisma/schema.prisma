@@ -1,0 +1,159 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ContactMessage {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  inquiryType String
+  message     String
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+// ------------------------------------------------------------------
+// CMS content models — editable from the admin dashboard.
+// SQLite has no enums, so status/kind/category are plain strings
+// validated in application code (zod). Multi-value fields are stored
+// as JSON strings and parsed in application code.
+// ------------------------------------------------------------------
+
+model Project {
+  id           String   @id @default(cuid())
+  title        String
+  category     String   @default("Cloud")
+  overview     String
+  problem      String?
+  role         String?
+  solution     String?
+  technologies String   @default("[]") // JSON string[]
+  results      String?
+  coverImage   String?
+  repoUrl      String?
+  liveUrl      String?
+  featured     Boolean  @default(false)
+  status       String   @default("published")
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ServiceItem {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  icon        String  @default("Sparkles")
+  features    String  @default("[]") // JSON string[]
+  status      String  @default("published")
+  sortOrder   Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VolunteeringActivity {
+  id           String  @id @default(cuid())
+  title        String
+  organization String
+  role         String  @default("")
+  category     String  @default("Community Development")
+  period       String  @default("")
+  location     String?
+  description  String
+  impact       String?
+  images       String  @default("[]") // JSON string[]
+  postLinks    String  @default("[]") // JSON string[]
+  status       String  @default("published")
+  sortOrder    Int     @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ExperienceItem {
+  id        String  @id @default(cuid())
+  title     String
+  org       String
+  type      String  @default("Employment")
+  period    String  @default("")
+  points    String  @default("[]") // JSON string[]
+  status    String  @default("published")
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EducationItem {
+  id            String  @id @default(cuid())
+  title         String
+  institution   String
+  kind          String  @default("degree") // degree | certification | training
+  period        String?
+  detail        String?
+  credentialUrl String?
+  status        String  @default("published")
+  sortOrder     Int     @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model SkillGroup {
+  id        String  @id @default(cuid())
+  title     String
+  skills    String  @default("[]") // JSON string[]
+  status    String  @default("published")
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id           String  @id @default(cuid())
+  name         String
+  role         String  @default("")
+  organization String?
+  quote        String
+  source       String?
+  status       String  @default("published")
+  sortOrder    Int     @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SocialLink {
+  id        String  @id @default(cuid())
+  label     String
+  href      String
+  handle    String?
+  verified  Boolean @default(false)
+  status    String  @default("published")
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      String // base64
+  alt       String?
+  createdAt DateTime @default(now())
+}
