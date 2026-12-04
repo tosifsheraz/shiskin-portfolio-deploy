@@ -1,3 +1,4 @@
+
 name: Deploy to Ubuntu Laptop
 
 on:
@@ -14,7 +15,7 @@ jobs:
     name: Deploy Portfolio
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: [self-hosted, Linux, X64]
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Pull latest Docker image and deploy
@@ -23,3 +24,4 @@ jobs:
           docker compose pull
           docker compose up -d
           docker compose ps
+
