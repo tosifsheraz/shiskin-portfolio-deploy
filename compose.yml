@@ -1,6 +1,6 @@
 services:
   portfolio:
-    image: shiskin-portfolio:latest
+    image: ghcr.io/tosifsheraz/shiskin-portfolio-deploy:latest
     container_name: shiskin-portfolio
     restart: unless-stopped
     init: true

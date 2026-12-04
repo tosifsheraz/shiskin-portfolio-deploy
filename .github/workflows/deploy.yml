@@ -1,0 +1,25 @@
+name: Deploy to Ubuntu Laptop
+
+on:
+  workflow_run:
+    workflows: ["Build and Publish Docker Image"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy Portfolio
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 10
+
+    steps:
+      - name: Pull latest Docker image and deploy
+        run: |
+          cd /home/tosif/Projects/shiskin-portfolio-deploy
+          docker compose pull
+          docker compose up -d
+          docker compose ps
